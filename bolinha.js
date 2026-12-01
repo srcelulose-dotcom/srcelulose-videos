@@ -23,6 +23,10 @@
     'painel-decorativo-araucarias-montanhas-oasis': [
       { video: 'videos/araucarias.mp4', previa: 'videos/araucarias-previa.mp4', capa: 'videos/araucarias.jpg',
         titulo: 'Amanhecer na serra', texto: 'Araucárias imponentes e montanhas em névoa, aquecendo a sala' }
+    ],
+    'papel-de-parede-copas-de-arvores-camargue-marburg': [
+      { video: 'videos/camargue.mp4', previa: 'videos/camargue-previa.mp4', capa: 'videos/camargue.jpg',
+        titulo: 'Camargue de pertinho', texto: 'A trama, o brilho e as cores das copas de árvores, como se você tocasse o papel' }
     ]
   };
 
