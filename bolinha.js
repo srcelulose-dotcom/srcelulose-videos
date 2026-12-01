@@ -19,6 +19,10 @@
     'painel-decorativo-jardim-pergola-pavao-oasis': [
       { video: 'videos/pergola.mp4', previa: 'videos/pergola-previa.mp4', capa: 'videos/pergola.jpg',
         titulo: 'Primavera na sala de jantar', texto: 'Um jardim de vila italiana, com pérgola florida e pavão branco' }
+    ],
+    'painel-decorativo-araucarias-montanhas-oasis': [
+      { video: 'videos/araucarias.mp4', previa: 'videos/araucarias-previa.mp4', capa: 'videos/araucarias.jpg',
+        titulo: 'Amanhecer na serra', texto: 'Araucárias imponentes e montanhas em névoa, aquecendo a sala' }
     ]
   };
 
