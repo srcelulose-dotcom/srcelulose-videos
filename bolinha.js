@@ -27,7 +27,7 @@
   function track(ev, extra) { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: ev, sr_produto: m[1] }, extra || {})); } catch (e) {} }
 
   var css = '' +
-  '.srb{position:fixed;bottom:22px;left:22px;z-index:2147483000;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;margin:0;cursor:pointer;color:#2b2622;font:500 14px/1.2 inherit;opacity:0;transform:translateY(30px) scale(.6);transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.4,1);-webkit-tap-highlight-color:transparent}' +
+  '.srb{position:fixed;bottom:56px;left:18px;z-index:2147483000;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;margin:0;cursor:pointer;color:#2b2622;font:500 14px/1.2 inherit;opacity:0;transform:translateY(30px) scale(.6);transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.4,1);-webkit-tap-highlight-color:transparent}' +
   '.srb.in{opacity:1;transform:none}.srb.hide{opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .25s,transform .25s}' +
   '.srb-rw{position:relative;width:80px;height:80px;flex:none;animation:srbBr 4s ease-in-out infinite}@keyframes srbBr{50%{transform:scale(1.04)}}' +
   '.srb-arc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#9c7b45 calc(var(--p,0)*1%),rgba(156,123,69,.22) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}' +
@@ -52,7 +52,7 @@
   '.srm-cap b{display:block;font-size:24px;font-weight:600;line-height:1.15}.srm-cap span{font-size:14px;opacity:.85}' +
   '.srm-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.srm-row a{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:2px;font-weight:500;font-size:15px;text-decoration:none;white-space:nowrap;padding:0 14px}' +
   '.srm-a1{background:#fff;color:#2b2622!important}.srm-a2{border:1px solid rgba(255,255,255,.7);color:#fff!important}' +
-  '@media(max-width:600px){.srb{bottom:16px;left:16px}.srb-rw{width:68px;height:68px}}' +
+  '@media(max-width:600px){.srb{bottom:56px;left:12px}.srb-rw{width:68px;height:68px}}' +
   '@media(prefers-reduced-motion:reduce){.srb,.srb-ring,.srm,.srm-p,.srb-lbl,.srb-tx span{transition:none!important}.srb-rw{animation:none}.srb-rip{display:none}}';
 
   var OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
