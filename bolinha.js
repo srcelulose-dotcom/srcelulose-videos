@@ -15,6 +15,10 @@
     'painel-decorativo-costa-mediterranea-oasis': [
       { video: 'videos/costa.mp4', previa: 'videos/costa-previa.mp4', capa: 'videos/costa.jpg',
         titulo: 'Fim de tarde no Mediterrâneo', texto: 'A mesa posta, o mar ao fundo, a luz dourada entrando' }
+    ],
+    'painel-decorativo-jardim-pergola-pavao-oasis': [
+      { video: 'videos/pergola.mp4', previa: 'videos/pergola-previa.mp4', capa: 'videos/pergola.jpg',
+        titulo: 'Primavera na sala de jantar', texto: 'Um jardim de vila italiana, com pérgola florida e pavão branco' }
     ]
   };
 
