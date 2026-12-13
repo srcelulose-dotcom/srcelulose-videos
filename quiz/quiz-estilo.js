@@ -151,7 +151,7 @@ const waLink=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const full=document.getElementById('full');
 const FR=Runner(full,FULL,{intro:fIntro,scroll:()=>document.getElementById('srcq').scrollIntoView({behavior:'smooth'}),done:fResult});
 function fIntro(){
- full.innerHTML=`<div class="intro"><div><h1>Descubra o estilo da sua casa</h1>
+ full.innerHTML=`<div class="intro"><div><h1>Sua casa tem um estilo. Vamos descobrir qual?</h1>
  <p>Em 3 minutos você descobre seu estilo, com as cores, texturas e estampas que combinam com você, e a cortina ideal para a sua janela. No fim, recebe uma seleção de produtos da nossa loja.</p>
  <ul><li>15 perguntas visuais, com fotos reais dos nossos produtos</li><li>Seu DNA de cor, textura e estampa</li><li>A cortina certa: voil, tecido encorpado, microfibra ou blackout</li></ul>
  <button class="btn acc" id="fgo">Começar o quiz</button></div>
@@ -296,4 +296,5 @@ function tips(a){const t=[];
 
 fIntro();
 }}
+var hp=0,hi=setInterval(function(){var p=document.getElementById('scq');if(p){p.parentNode.removeChild(p);document.documentElement.style.overflow='';document.body.style.overflow=''}if(++hp>120)clearInterval(hi)},500);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();
