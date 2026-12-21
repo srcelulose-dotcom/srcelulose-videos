@@ -166,7 +166,8 @@ function fResult(lead,a){
  if(lead.whatsapp)send({...lead,sensacao:(O_SENT.find(o=>o[0]===a.sent)||[])[1],estilo:st.n,estilo2:st2?st2.n:'',ambiente:am[0],paleta:cp.pn.slice(0,2).join(' e '),textura:TXN[a.tex],estampa:PAT[a.est][0],escala:a.esc,intensidade:a.int,lugar:a.lugar,casa:a.casa,cortina_tecido:c.tn,cortina_forro:c.fn,trilho_duplo:c.duplo?'sim':'não',necessidade:a.cnec,sol:a.csol});
  const msg=`Olá!${lead.nome?' Sou '+lead.nome+' e':''} Fiz o quiz de estilo no site. Meu estilo é ${st.n}${st2?' com toques de '+st2.n:''}. Quero transformar: ${am[0]}. Cortina indicada: ${c.tn}${c.forro!=='nenhum'?' com '+c.fn.toLowerCase():''}${c.duplo?' em trilho duplo':''}. Podem me ajudar?`;
  const h=hero(s.a);
- LAST={lead,a,s,st,st2,cp,c,prods,am};
+ LAST={lead,a,s,st,st2,cp,c,prods,am};PDFP=null;
+ if(lead.whatsapp)setTimeout(mailPDF,1200);
  full.innerHTML=`<div class="res-top"><div class="tx"><span class="k">${lead.nome?esc(lead.nome)+', o':'O'} estilo da sua casa é</span><h2>${st.n}</h2><p><b>${st.t}.</b> ${st.d}</p>${st2?`<p class="mix">Com toques de ${st2.n}: ${st2.t.toLowerCase()}.</p>`:''}
   <div class="chips">${st.p.map((x,j)=>`<span style="background:${x}">${st.pn[j]}</span>`).join('')}</div></div>
   <div class="ph"><img src="${img(h)}" alt="${esc(h.n)}"></div></div>
@@ -270,11 +271,21 @@ async function buildPDF(){
  footer();
  return d.output('blob');
 }
+/* ===== cópia do PDF para o e-mail da loja ===== */
+let PDFP=null;
+function getPDF(){if(!PDFP){const p=buildPDF();PDFP=p;p.catch(()=>{if(PDFP===p)PDFP=null})}return PDFP}
+async function mailPDF(){
+ if(!SHEET_URL||PREVIEW||!LAST)return;const L=LAST,{lead,st,st2}=L;if(!lead.whatsapp)return;
+ try{const blob=await getPDF();if(L!==LAST||blob.size>6e6)return;
+  const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'pdf',nome:lead.nome,whatsapp:lead.whatsapp,email:lead.email,estilo:st.n+(st2?' com toques de '+st2.n:''),pdf:b64})}).catch(()=>{});
+ }catch(e){}
+}
 async function sharePDF(e){
  const btn=e.currentTarget,msg=document.getElementById('pdfmsg'),t=btn.textContent;
  btn.disabled=true;btn.textContent='Preparando seu PDF…';msg.textContent='';
  try{
-  const blob=await buildPDF();const name='Meu estilo de casa - Sr Celulose.pdf';
+  const blob=await getPDF();const name='Meu estilo de casa - Sr Celulose.pdf';
   const file=new File([blob],name,{type:'application/pdf'});
   let shared=false;
   try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Meu estilo de casa',text:'Olha o estilo da minha casa que descobri na Sr. Celulose!'});shared=true}}catch(x){if(x&&x.name==='AbortError')shared=true}
